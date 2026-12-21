@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>404 | Global Transporte</title>
+  <link rel="icon" href="/global-transporte/favicon.svg">
+  <link rel="stylesheet" href="/global-transporte/assets/global-transporte-d82906d0c1.css">
+  <style>body{margin:0;background:#0d2735;color:#f7f1e4}main{max-width:62rem;padding:10vh 6vw;margin:auto}header{font-weight:bold;letter-spacing:.13em;display:flex;align-items:center;gap:1rem}header img{background:white;padding:.1rem;width:3rem}p{font:500 1rem monospace;color:#f2b544;margin:12vh 0 1.4rem}h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1;font-weight:600;letter-spacing:-.05em}main a{display:inline-block;background:#f2b544;color:#0d2735;margin-top:3rem;padding:1rem 1.5rem;font-weight:bold}</style>
+</head>
+<body>
+  <main>
+    <header><img src="/global-transporte/global-transporte-logo.png" alt="">GLOBAL TRANSPORTE</header>
+    <p>404</p>
+    <h1>Page not found</h1>
+    <a href="/global-transporte/">Back to home</a>
+  </main>
+  <script>
+  (function(){
+    const base="/global-transporte/", routes=["home","request-a-quote","services","fleet","about","contact","careers","work-conditions","apply"];
+    const parts=location.pathname.startsWith(base)?location.pathname.slice(base.length).toLowerCase().split("/").filter(Boolean):["404.html"];
+    const lang=["ru","de","hu","en"].includes(parts[0])?parts.shift():"en";
+    const home=base+(lang==="en"?"":lang+"/");
+    const labels={en:["Page not found","Back to home"],ru:["Страница не найдена","На главную"],de:["Seite nicht gefunden","Zur Startseite"],hu:["Az oldal nem található","Vissza a főoldalra"]}[lang];
+    const page=(parts[0]||"home").replace(/\.html$/,"").replace(/^index$/,"home");
+    if((parts.length<2||(parts.length===2&&parts[1]==="index.html"))&&routes.includes(page)){
+      const target=home+(page==="home"?"":page+"/");
+      if(target!==location.pathname){location.replace(target+location.search+location.hash);return}
+    }
+    document.documentElement.lang=lang;
+    document.title=labels[0]+" | Global Transporte";
+    document.querySelector("h1").textContent=labels[0];
+    const link=document.querySelector("main a");link.href=home;link.textContent=labels[1];
+  })();
+  </script>
+</body>
+</html>
