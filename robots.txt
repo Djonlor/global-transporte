@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://global-transporte-website--ipuha.replit.app/sitemap.xml
